@@ -1,0 +1,40 @@
+{
+	"name": "CopyMultipleTables",
+	"properties": {
+		"activities": [
+			{
+				"name": "DS_Generic_AzureSQLDB",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select concat(table_schema,'.',table_name) as table_names from information_schema.tables\nwhere table_type = 'BASE TABLE'\nand table_schema = 'SalesLT'",
+						"queryTimeout": "00:10:00",
+						"isolationLevel": "ReadUncommitted",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Ds_Genaric_AzureSQL_db",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			}
+		],
+		"folder": {
+			"name": "Snigdha"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-11-27T15:44:50Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
