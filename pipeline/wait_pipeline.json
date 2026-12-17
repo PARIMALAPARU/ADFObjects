@@ -12,6 +12,8 @@
 				}
 			}
 		],
-		"annotations": []
-	}
+		"annotations": [],
+		"lastPublishTime": "2026-11-28T07:14:23Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
 }
